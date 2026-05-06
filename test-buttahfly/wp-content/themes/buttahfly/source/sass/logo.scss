@@ -1,0 +1,30 @@
+.logo {
+	display: inline-flex;
+	align-items: center;
+	min-width: 0;
+}
+
+.logo__icon {
+	display: block;
+	height: 40px;
+	flex-shrink: 0;
+	
+	@media screen and (min-width: $bp-menu) {
+		height: 54px;
+	}
+}
+
+.logo__text {
+	display: block;
+	height: 20px;
+	width: auto;
+	margin-left: 8px;
+	flex-shrink: 0;
+	max-width: calc(100vw - 170px);
+	
+	@media screen and (min-width: $bp-menu) {
+		height: 26px;
+		margin-left: 12px;
+		max-width: none;
+	}
+}

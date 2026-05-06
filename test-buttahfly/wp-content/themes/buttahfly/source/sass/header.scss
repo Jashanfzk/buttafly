@@ -1,0 +1,135 @@
+.header {
+	@include default-transition;
+	display: grid;
+	grid-template-columns: auto 1fr;
+	column-gap: 12px;
+	align-items: center;
+	position: fixed;
+	top: 0;
+	left: 0;
+	transform: none;
+	z-index: 99999;
+	width: 100%;
+	max-width: none;
+	background-color: $white;
+	height: 82px;
+	padding: 0 14px;
+	border-radius: 0 0 67px 67px;
+	box-shadow: 0 8px 24px rgba($black, .12);
+	
+	@media screen and (min-width: $bp-md) {
+		padding: 0 22px;
+	}
+	
+	@media screen and (min-width: $bp-menu) {
+		height: 106px;
+		padding: 0 34px;
+	}
+}
+
+.menu-wrap {}
+
+.search-bar__wrap {
+	// @include slow-transition;
+	display: none;
+	position: absolute;
+	top: 120px;
+	left: 0;
+	width: 100%;
+	height: 80px;
+	z-index: 2;
+	background-color: $grey;
+	
+	@media screen and (min-width: $bp-menu) {
+		display: none;
+	}
+	
+	&.active {
+		display: flex;
+	}
+}
+
+.search-form {
+	height: 80px;
+}
+
+.search-field {
+	height: 100%;
+	width: 100%;
+	border: none;
+	padding: 0 100px 0 30px;
+	background-color: $white;
+	
+	@include font(18, 18);
+	font-family: $font-primary;
+	color: rgba($grey, 1);
+	font-weight: 400;
+	font-style: normal;
+	
+	&::-webkit-search-decoration,
+	&::-webkit-search-cancel-button,
+	&::-webkit-search-results-button,
+	&::-webkit-search-results-decoration { display: none; }
+	
+	&::placeholder {
+		color: rgba($grey, .5);
+	}
+	
+	&:focus {
+		outline: none;
+	}
+}
+
+.search-open {
+	display: none;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	width: 40px;
+	height: 40px;
+	background-color: transparent;
+	border: none;
+	cursor: pointer;
+	
+	&.active {
+		display: flex;
+	}
+	
+	svg {
+		display: block;
+		width: 20px;
+		height: 20px;
+	}
+	
+   	.icon {
+		fill: $white;
+	}
+}
+
+.search-close {
+	display: none;
+	justify-content: center;
+	align-items: center;
+	margin: 0;
+	padding: 0;
+	width: 40px;
+	height: 40px;
+	background-color: transparent;
+	border: none;
+	cursor: pointer;
+	
+	&.active {
+		display: flex;
+	}
+	
+	svg {
+		display: block;
+		width: 20px;
+		height: 20px;
+	}
+	
+	.icon {
+		stroke: $white;
+	}
+}

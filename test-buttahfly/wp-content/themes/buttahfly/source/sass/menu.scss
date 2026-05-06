@@ -1,0 +1,118 @@
+.primary-menu {
+	display: grid;
+	grid-column: 1 / 1;
+	grid-row: 1 / 1;
+	
+	@media screen and (min-width: $bp-menu) {
+		position: relative;
+		top: auto;
+		left: auto;
+		padding: 0;
+		background-color: transparent;
+		width: auto;
+		height: auto;
+	}
+	
+	.menu {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		
+		@media screen and (min-width: $bp-menu) {
+			display: flex;	
+		}
+		
+		.menu-item {
+			position: relative;
+			
+			@media screen and (min-width: $bp-menu) {
+				margin: 0 0 0 44px;
+			}
+			
+			a {
+				display: inline-flex;
+				@include default-transition;
+				@include font(23, 23);
+				font-weight: 600;
+				color: $forest;
+				
+				padding: 6px 0;
+				border-bottom: 3px solid rgba($lemon, 0);
+				
+				@media screen and (min-width: $bp-md) {
+					@include font(25, 25);
+				}
+				
+				&:hover {
+					color: $forest-dk;
+					border-bottom: 3px solid rgba($lemon, 1);
+				}
+			}
+		}
+	}
+}
+
+.menu-wrap {
+	display: none;
+	position: absolute;
+	top: 82px;
+	left: 0;
+	background-color: $white;
+	width: 100%;
+	margin: 0;
+	border-radius: 0 0 32px 32px;
+	padding: 20px 14px 24px;
+	box-shadow: 0 12px 30px rgba($black, .12);
+	
+	&.active {
+		display: flex;
+	}
+	
+	@media screen and (min-width: $bp-md) {
+		padding: 28px 22px 30px;
+	}
+	
+	@media screen and (min-width: $bp-menu) {
+		position: relative;
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		top: auto;
+		left: auto;
+		width: auto;
+		margin: 0;
+		border-radius: 0;
+		padding: 0;
+		box-shadow: none;
+	}
+}
+
+.menu-toggle {
+	position: absolute;
+	right: 8px;
+	display: flex;
+	border: 0;
+	margin: 0;
+	padding: 13px 8px;
+	background-color: transparent;
+	cursor: pointer;
+	width: 50px;
+	height: 50px;
+	background-repeat: no-repeat;
+	background-size: 34px 20px;
+	background-position: center center;
+	justify-self: end;
+	margin: 0;
+	
+	.hamburger {
+		fill: $forest;
+	}
+	
+	@media screen and (min-width: $bp-md) {
+		right: 16px;
+	}
+	
+	@media screen and (min-width: $bp-menu) {
+		display: none;
+	}
+}
